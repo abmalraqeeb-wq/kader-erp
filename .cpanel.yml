@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/baladygo/kader.bengalstarltd.com/
+    - /bin/cp -R index.php $DEPLOYPATH
+    - /bin/cp -R login.php $DEPLOYPATH
+    - /bin/cp -R logout.php $DEPLOYPATH
+    - /bin/cp -R voucher.php $DEPLOYPATH
