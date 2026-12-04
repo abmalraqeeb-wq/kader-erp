@@ -1,0 +1,52 @@
+{
+  "system_name": "Kader ERP",
+  "version": "2.0.0-draft",
+  "top_header": {
+    "sticky": true,
+    "actions": [
+      "cash_in",
+      "expense"
+    ],
+    "removed_buttons": [
+      "a4_voucher"
+    ]
+  },
+  "id_formats": {
+    "customer_id": "CUST-{seq:04d}",
+    "ticket_no": "TKT-{YYYYMMDD}-{seq:04d}",
+    "cargo_voucher_no": "CRG-{YYYYMMDD}-{seq:04d}",
+    "cargo_package_serial": "PKG-{seq:03d}",
+    "remittance_no": "REM-{YYYYMMDD}-{seq:04d}",
+    "voucher_no": "VCH-{YYYYMMDD}-{seq:04d}"
+  },
+  "sectors": [
+    "Ticket",
+    "Cargo",
+    "Remittance",
+    "Others"
+  ],
+  "customer_deduplication": {
+    "match_by": [
+      "phone",
+      "name_normalized"
+    ],
+    "prevent_duplicate_creation": true
+  },
+  "modules": [
+    "Dashboard",
+    "Accounts_Balance",
+    "Cash_In",
+    "Expense_and_Suppliers",
+    "Ticketing",
+    "Cargo",
+    "Remittance",
+    "Customers",
+    "WhatsApp_CRM"
+  ],
+  "whatsapp_integration": {
+    "embedded_whatsapp_view": true,
+    "crm_enabled": true,
+    "samsung_device_support": true,
+    "voucher_whatsapp_share_button": true
+  }
+}
