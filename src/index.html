@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kader ERP v4.0 — Modern Travel, Cargo & Remittance Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #070d19;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --indigo-600: #4f46e5;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 38%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Sticky Glassmorphic Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(7, 13, 25, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-500), #fbbf24);
+      color: var(--navy-950);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-cashin {
+      background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .btn-expense {
+      background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.28);
+    }
+    .btn-ghost {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Modern Pill Navigation Bar */
+    .nav-bar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .nav-pill:hover { background: #f1f5f9; color: var(--text); }
+    .nav-pill.active {
+      background: var(--navy-900);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 18px auto;
+      padding: 0 16px 64px;
+    }
+    .section { display: none; animation: fadeIn 0.22s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
+    }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--navy-900); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    /* Quick Action Launcher Strip */
+    .quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* Surface Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    /* Modern Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: #fff; }
+    th {
+      background: #f8fafc;
+      color: var(--navy-800);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .b-ticket { background: #dbeafe; color: #1e40af; }
+    .b-cargo { background: #fef3c7; color: #92400e; }
+    .b-remit { background: #dcfce7; color: #166534; }
+    .b-others { background: #f3e8ff; color: #6b21a8; }
+
+    /* Modern Animated Popup Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(7, 13, 25, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      animation: overlayFade 0.18s ease;
+    }
+    .modal-overlay.open { display: flex; }
+
+    @keyframes overlayFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Professional Voucher Design */
+    .voucher-sheet {
+      border: 2px solid var(--navy-900);
+      border-radius: 14px;
+      padding: 20px;
+      background: #fff;
+      position: relative;
+    }
+    .voucher-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--gold-500);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .voucher-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.86rem;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .voucher-total-box {
+      background: var(--navy-900);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 500;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+    .toast.show { display: block; animation: modalPop 0.2s ease; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableArea, #printableArea * { visibility: visible; }
+      #printableArea { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR (Only Cash In & Expense, No A4 Voucher Button) -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-logo">ERP</div>
+      <div class="brand-text">
+        <h1>Kader Travel & Cargo ERP</h1>
+        <span>Riyadh • Smart Operations Suite</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-cashin" onclick="openPopup('modalCashIn')">+ জমা (Cash In)</button>
+      <button class="btn btn-expense" onclick="openPopup('modalExpense')">- খরচ (Expense)</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION PILLS -->
+  <nav class="nav-bar">
+    <button class="nav-pill active" onclick="switchSection('secDashboard', this)">ড্যাশবোর্ড</button>
+    <button class="nav-pill" onclick="switchSection('secAccounts', this)">অ্যাকাউন্ট / ব্যালেন্স</button>
+    <button class="nav-pill" onclick="switchSection('secTicketing', this)">টিকেটিং ও সাপ্লায়ার</button>
+    <button class="nav-pill" onclick="switchSection('secCargo', this)">কার্গো ও বস্তা সিরিয়াল</button>
+    <button class="nav-pill" onclick="switchSection('secRemittance', this)">রেমিট্যান্স</button>
+    <button class="nav-pill" onclick="switchSection('secCustomers', this)">কাস্টমার মডিউল</button>
+    <button class="nav-pill" onclick="switchSection('secWhatsApp', this)">WhatsApp CRM</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. DASHBOARD -->
+    <section id="secDashboard" class="section active">
+      <div class="quick-strip">
+        <button class="btn btn-primary" onclick="openPopup('modalTicket')">+ নতুন টিকিট বুকিং</button>
+        <button class="btn btn-gold" onclick="openPopup('modalCargo')">+ নতুন কার্গো বুকিং</button>
+        <button class="btn btn-wa" onclick="openPopup('modalRemittance')">+ রেমিট্যান্স এন্ট্রি</button>
+        <button class="btn btn-ghost" onclick="openPopup('modalSupplier')">+ সাপ্লায়ার কোম্পানি সেটআপ</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">মোট ব্যালেন্স (সব অ্যাকাউন্ট)</div>
+          <div class="kpi-value" id="kpiTotalBalance">SAR 0.00</div>
+          <div class="kpi-sub">ক্যাশ, ব্যাংক ও পোর্টাল ওয়ালেট</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">মোট জমা (Cash In)</div>
+          <div class="kpi-value" style="color:var(--emerald-600)" id="kpiTotalIn">SAR 0.00</div>
+          <div class="kpi-sub">সব সেক্টরের মোট বিক্রয় ও জমা</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">মোট খরচ (Expense)</div>
+          <div class="kpi-value" style="color:var(--rose-600)" id="kpiTotalOut">SAR 0.00</div>
+          <div class="kpi-sub">সাপ্লায়ার পেমেন্ট ও দোকান খরচ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ইউনিক কাস্টমার সংখ্যা</div>
+          <div class="kpi-value" id="kpiTotalCust">0</div>
+          <div class="kpi-sub">অটোমেটেড ইউনিক আইডি সক্রিয়</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>সাম্প্রতিক ভাউচার ও লেনদেন</h2>
+          <span class="badge b-ticket">প্রতিবার ইউনিক ভাউচার নম্বর</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ভাউচার নং</th>
+                <th>কাস্টমার ID</th>
+                <th>কাস্টমার</th>
+                <th>সেক্টর</th>
+                <th>বিবরণ / সিরিয়াল</th>
+                <th>পরিমাণ</th>
+                <th>তারিখ</th>
+                <th>রিসিট / WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="tblVouchers"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACCOUNTS & BALANCE -->
+    <section id="secAccounts" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>অ্যাকাউন্ট ও ওয়ালেট ব্যালেন্স মডিউল</h2>
+          <button class="btn btn-primary" onclick="openPopup('modalAccount')">+ নতুন অ্যাকাউন্ট যোগ</button>
+        </div>
+        <div class="kpi-grid" id="accountGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. TICKETING & SUPPLIERS -->
+    <section id="secTicketing" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>টিকেটিং ম্যানেজমেন্ট ও সাপ্লায়ার কোম্পানি</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="openPopup('modalSupplier')">+ সাপ্লায়ার সেটআপ</button>
+            <button class="btn btn-primary" onclick="openPopup('modalTicket')">+ নতুন টিকিট বিক্রি</button>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:0.84rem; color:var(--muted);">সেট করা টিকেটিং সাপ্লায়ার পোর্টালসমূহ:</strong>
+          <div id="supplierBadges" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>টিকিট / ভাউচার</th>
+                <th>কাস্টমার ID</th>
+                <th>যাত্রী</th>
+                <th>সাপ্লায়ার ও PNR</th>
+                <th>মূল্য (SAR)</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="tblTickets"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARGO & BAGGAGE SERIAL -->
+    <section id="secCargo" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>কার্গো ও বস্তা/ব্যাগেজ সিরিয়াল ম্যানেজমেন্ট</h2>
+          <button class="btn btn-gold" onclick="openPopup('modalCargo')">+ নতুন কার্গো বুকিং</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>কার্গো ভাউচার</th>
+                <th>বস্তা / ব্যাগেজ সিরিয়াল</th>
+                <th>কাস্টমার ID ও নাম</th>
+                <th>আইটেম ও ওজন</th>
+                <th>চার্জ (SAR)</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="tblCargo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REMITTANCE -->
+    <section id="secRemittance" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>রেমিট্যান্স সার্ভিস (SAR → BDT)</h2>
+          <button class="btn btn-wa" onclick="openPopup('modalRemittance')">+ নতুন রেমিট্যান্স</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ভাউচার নং</th>
+                <th>কাস্টমার ID ও প্রেরক</th>
+                <th>বিস্তারিত (SAR / Rate / BDT)</th>
+                <th>মোট SAR</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="tblRemit"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMERS MODULE -->
+    <section id="secCustomers" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>কাস্টমার মডিউল (ইউনিক আইডি ও স্মার্ট ফিল্টার)</h2>
+          <span class="badge b-remit">একই নাম্বারে ডুপ্লিকেট আইডি হবে না</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field" style="margin:0;">
+            <label>সার্চ (নাম / মোবাইল / কাস্টমার ID)</label>
+            <input type="search" id="fltSearch" placeholder="যেমন: CUST-0001 বা 050..." oninput="renderCustomers()" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label>সেক্টর অনুযায়ী ফিল্টার</label>
+            <select id="fltSector" onchange="renderCustomers()">
+              <option value="ALL">সব সেক্টর (All)</option>
+              <option value="Ticket">টিকেটিং (Ticket)</option>
+              <option value="Cargo">কার্গো (Cargo)</option>
+              <option value="Remittance">রেমিট্যান্স (Remittance)</option>
+              <option value="Others">আদার্স (Others)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label>নির্দিষ্ট তারিখ (Customer Date)</label>
+            <input type="date" id="fltDate" onchange="renderCustomers()" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label>মাস অনুযায়ী ফিল্টার</label>
+            <input type="month" id="fltMonth" onchange="renderCustomers()" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>কাস্টমার নাম</th>
+                <th>মোবাইল নম্বর</th>
+                <th>সেক্টরসমূহ</th>
+                <th>কতবার এসেছে / তারিখ</th>
+                <th>মোট লেনদেন</th>
+                <th>ডাইরেক্ট WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="tblCustomers"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHATSAPP CRM -->
+    <section id="secWhatsApp" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2>WhatsApp CRM ও কানেক্টেড সেশন</h2>
+          <button class="btn btn-wa" onclick="openPopup('modalWhatsApp')">ডিভাইস / CRM সেটিংস</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">কানেক্টেড ডিভাইস</div>
+            <div class="kpi-value" style="font-size:1.1rem;" id="waDevLabel">Samsung Mobile — Shop WhatsApp</div>
+            <div class="kpi-sub">স্ট্যাটাস: Connected (সক্রিয়)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ডাইরেক্ট স্লিপ শেয়ারিং</div>
+            <div class="kpi-value" style="font-size:1.1rem;">সক্রিয় (1-Click Receipt)</div>
+            <div class="kpi-sub">যেকোনো ভাউচার থেকে সরাসরি কাস্টমারকে পাঠানো যাবে</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== POPUP MODALS FOR ALL ACTIONS ==================== -->
+
+  <!-- POPUP 1: CASH IN -->
+  <div id="modalCashIn" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>+ জমা / Cash In এন্ট্রি</h3>
+        <button class="modal-close" onclick="closePopup('modalCashIn')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label>কাস্টমার নাম *</label><input id="ciName" placeholder="পূর্ণ নাম" /></div>
+          <div class="field"><label>মোবাইল নম্বর (WhatsApp) *</label><input id="ciPhone" placeholder="9665XXXXXXXX" /></div>
+          <div class="field">
+            <label>সেক্টর *</label>
+            <select id="ciSector">
+              <option value="Others">Others (General Service)</option>
+              <option value="Ticket">Ticket</option>
+              <option value="Cargo">Cargo</option>
+              <option value="Remittance">Remittance</option>
+            </select>
+          </div>
+          <div class="field"><label>পরিমাণ (SAR) *</label><input type="number" id="ciAmount" placeholder="0.00" /></div>
+          <div class="field"><label>জমা অ্যাকাউন্ট *</label><select id="ciAcc"></select></div>
+          <div class="field"><label>বিবরণ / নোট</label><input id="ciNote" placeholder="সার্ভিস বা জমার বিবরণ" /></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalCashIn')">বাতিল</button>
+        <button class="btn btn-cashin" onclick="handleCashIn()">জমা সেভ ও ভাউচার দেখুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 2: EXPENSE -->
+  <div id="modalExpense" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>- খরচ / Expense এন্ট্রি</h3>
+        <button class="modal-close" onclick="closePopup('modalExpense')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>খরচের ক্যাটাগরি *</label>
+            <select id="expCat">
+              <option value="Ticketing Supplier Payment">Ticketing Supplier Payment</option>
+              <option value="Cargo Freight & Packaging">Cargo Freight & Packaging</option>
+              <option value="Shop Rent & Electricity">Shop Rent & Electricity</option>
+              <option value="Staff Salary & Food">Staff Salary & Food</option>
+              <option value="Office & Miscellaneous">Office & Miscellaneous</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>টিকেটিং সাপ্লায়ার কোম্পানি (যদি পেমেন্ট হয়)</label>
+            <select id="expSup"></select>
+          </div>
+          <div class="field"><label>খরচের পরিমাণ (SAR) *</label><input type="number" id="expAmount" placeholder="0.00" /></div>
+          <div class="field"><label>যে অ্যাকাউন্ট থেকে খরচ *</label><select id="expAcc"></select></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>খরচের বিবরণ</label><input id="expNote" placeholder="ভাউচার বা পেমেন্ট রেফারেন্স লিখুন" /></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalExpense')">বাতিল</button>
+        <button class="btn btn-expense" onclick="handleExpense()">খরচ সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 3: TICKETING -->
+  <div id="modalTicket" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>নতুন টিকিট বিক্রি (অটো কাস্টমার ও টিকিট নম্বর)</h3>
+        <button class="modal-close" onclick="closePopup('modalTicket')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label>যাত্রীর নাম *</label><input id="tktName" placeholder="কাস্টমার নাম" /></div>
+          <div class="field"><label>মোবাইল নম্বর (WhatsApp) *</label><input id="tktPhone" placeholder="9665XXXXXXXX" /></div>
+          <div class="field"><label>সাপ্লায়ার কোম্পানি *</label><select id="tktSup"></select></div>
+          <div class="field"><label>PNR ও এয়ারলাইন্স *</label><input id="tktPnr" placeholder="যেমন: SV-804 / K7M9PQ" /></div>
+          <div class="field"><label>ফ্লাইট তারিখ</label><input type="date" id="tktFlightDate" /></div>
+          <div class="field"><label>বিক্রয় মূল্য (SAR) *</label><input type="number" id="tktAmount" placeholder="0.00" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>জমা অ্যাকাউন্ট *</label><select id="tktAcc"></select></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalTicket')">বাতিল</button>
+        <button class="btn btn-primary" onclick="handleTicket()">টিকিট ও ভাউচার তৈরি</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 4: CARGO -->
+  <div id="modalCargo" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>নতুন কার্গো বুকিং ও বস্তা/ব্যাগেজ সিরিয়াল</h3>
+        <button class="modal-close" onclick="closePopup('modalCargo')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label>প্রেরকের নাম *</label><input id="crgName" placeholder="কাস্টমার নাম" /></div>
+          <div class="field"><label>মোবাইল নম্বর (WhatsApp) *</label><input id="crgPhone" placeholder="9665XXXXXXXX" /></div>
+          <div class="field"><label>বস্তা / ব্যাগেজ সিরিয়াল নং (Auto)</label><input id="crgBagNo" readonly style="background:#fef3c7; font-weight:800;" /></div>
+          <div class="field"><label>মোট ওজন (KG)</label><input type="number" id="crgWeight" placeholder="যেমন: 25" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>মালামালের বিবরণ *</label><input id="crgDesc" placeholder="যেমন: ২টি কার্টন - কাপড় ও চকলেট" /></div>
+          <div class="field"><label>মোট চার্জ (SAR) *</label><input type="number" id="crgAmount" placeholder="0.00" /></div>
+          <div class="field"><label>জমা অ্যাকাউন্ট *</label><select id="crgAcc"></select></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalCargo')">বাতিল</button>
+        <button class="btn btn-gold" onclick="handleCargo()">কার্গো ভাউচার তৈরি</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 5: REMITTANCE -->
+  <div id="modalRemittance" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>রেমিট্যান্স এন্ট্রি (SAR → BDT ক্যালকুলেটর)</h3>
+        <button class="modal-close" onclick="closePopup('modalRemittance')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label>প্রেরকের নাম *</label><input id="remName" placeholder="কাস্টমার নাম" /></div>
+          <div class="field"><label>মোবাইল নম্বর *</label><input id="remPhone" placeholder="9665XXXXXXXX" /></div>
+          <div class="field"><label>SAR পরিমাণ *</label><input type="number" id="remSar" placeholder="1000" oninput="calcRemit()" /></div>
+          <div class="field"><label>এক্সচেঞ্জ রেট (BDT)</label><input type="number" id="remRate" value="32.20" step="0.01" oninput="calcRemit()" /></div>
+          <div class="field"><label>সার্ভিস চার্জ (SAR)</label><input type="number" id="remFee" value="15" oninput="calcRemit()" /></div>
+          <div class="field"><label>প্রাপক পাবেন (BDT)</label><input id="remBdt" readonly style="background:#dcfce7; font-weight:800;" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>জমা অ্যাকাউন্ট *</label><select id="remAcc"></select></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalRemittance')">বাতিল</button>
+        <button class="btn btn-wa" onclick="handleRemittance()">রেমিট্যান্স ভাউচার তৈরি</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 6: SUPPLIER SETUP -->
+  <div id="modalSupplier" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>টিকেটিং সাপ্লায়ার কোম্পানি সেটআপ</h3>
+        <button class="modal-close" onclick="closePopup('modalSupplier')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label>সাপ্লায়ার / পোর্টাল নাম *</label><input id="supName" placeholder="যেমন: Flyin Portal / Rehlat B2B" /></div>
+        <div class="field"><label>নোট / পোর্টাল আইডি</label><input id="supNote" placeholder="ঐচ্ছিক নোট" /></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalSupplier')">বাতিল</button>
+        <button class="btn btn-primary" onclick="handleAddSupplier()">সাপ্লায়ার সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 7: ADD ACCOUNT -->
+  <div id="modalAccount" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>নতুন অ্যাকাউন্ট / ওয়ালেট যোগ করুন</h3>
+        <button class="modal-close" onclick="closePopup('modalAccount')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label>অ্যাকাউন্ট নাম *</label><input id="accName" placeholder="যেমন: SNB Bank / STC Pay" /></div>
+        <div class="field"><label>প্রারম্ভিক ব্যালেন্স (SAR)</label><input type="number" id="accInitBal" value="0" /></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalAccount')">বাতিল</button>
+        <button class="btn btn-primary" onclick="handleAddAccount()">অ্যাকাউন্ট যোগ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 8: WHATSAPP CRM SETTINGS -->
+  <div id="modalWhatsApp" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>WhatsApp CRM ও ডিভাইস কানেকশন</h3>
+        <button class="modal-close" onclick="closePopup('modalWhatsApp')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label>কানেক্টেড ডিভাইসের নাম</label><input id="waDevInput" value="Samsung Mobile — Shop WhatsApp" /></div>
+        <div class="field"><label>অটো-মেসেজ টেমপ্লেট</label><textarea rows="3" readonly>আসসালামু আলাইকুম, Kader Travel & Cargo থেকে আপনার রিসিট/ভাউচার পাঠানো হলো।</textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalWhatsApp')">বন্ধ করুন</button>
+        <button class="btn btn-wa" onclick="saveWaSettings()">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP 9: PROFESSIONAL VOUCHER & WHATSAPP RECEIPT -->
+  <div id="modalVoucher" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>প্রফেশনাল ভাউচার ও ডিজিটাল রিসিট</h3>
+        <button class="modal-close" onclick="closePopup('modalVoucher')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="printableArea" class="voucher-sheet"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="closePopup('modalVoucher')">বন্ধ করুন</button>
+        <button class="btn btn-primary" onclick="window.print()">PDF / প্রিন্ট</button>
+        <button class="btn btn-wa" id="btnSendWaReceipt">WhatsApp-এ রিসিট পাঠান</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const db = {
+      accounts: [
+        { id: "ACC-01", name: "Shop Cash Counter", balance: 7500 },
+        { id: "ACC-02", name: "Al Rajhi Business Bank", balance: 9200 },
+        { id: "ACC-03", name: "Ticketing Portal Wallet", balance: 3400 }
+      ],
+      suppliers: ["Flyin B2B Portal", "Al Tayyar Travel", "Saudia Airlines Direct"],
+      customers: [
+        { id: "CUST-0001", name: "মোঃ আব্দুল করিম", phone: "966501234567", sectors: ["Ticket"], visits: ["2026-12-04"], total: 1350 },
+        { id: "CUST-0002", name: "রফিকুল ইসলাম", phone: "966509876543", sectors: ["Cargo"], visits: ["2026-12-04"], total: 550 }
+      ],
+      vouchers: [
+        { vchNo: "VCH-20261204-0001", refNo: "TKT-20261204-0001", custId: "CUST-0001", name: "মোঃ আব্দুল করিম", phone: "966501234567", sector: "Ticket", detail: "Flyin B2B Portal • PNR: SV804", amount: 1350, date: "2026-12-04" },
+        { vchNo: "VCH-20261204-0002", refNo: "CRG-20261204-0001", custId: "CUST-0002", name: "রফিকুল ইসলাম", phone: "966509876543", sector: "Cargo", detail: "বস্তা সিরিয়াল: BAG-001 • 22 KG (কাপড় ও গিফট)", amount: 550, date: "2026-12-04", bagSerial: "BAG-001" }
+      ],
+      totalExpense: 850,
+      bagCounter: 2
+    };
+
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function compactDate() { return today().replace(/-/g, ""); }
+    function fmtId(prefix, num) { return `${prefix}-${String(num).padStart(4, "0")}`; }
+
+    function notify(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function openPopup(id) {
+      refreshDropdowns();
+      if (id === "modalCargo") {
+        document.getElementById("crgBagNo").value = `BAG-${String(db.bagCounter).padStart(3, "0")}`;
+      }
+      if (id === "modalRemittance") calcRemit();
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closePopup(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function switchSection(secId, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+      document.getElementById(secId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    // Prevent duplicate Customer ID for same phone number
+    function getOrCreateCustomer(name, phone, sector, amount) {
+      const cleanPhone = phone.replace(/\D/g, "");
+      const d = today();
+      let cust = db.customers.find(c => c.phone === cleanPhone);
+      if (cust) {
+        if (!cust.sectors.includes(sector)) cust.sectors.push(sector);
+        if (!cust.visits.includes(d)) cust.visits.push(d);
+        cust.total += Number(amount || 0);
+        return cust;
+      }
+      cust = {
+        id: fmtId("CUST", db.customers.length + 1),
+        name: name.trim(),
+        phone: cleanPhone,
+        sectors: [sector],
+        visits: [d],
+        total: Number(amount || 0)
+      };
+      db.customers.unshift(cust);
+      return cust;
+    }
+
+    function updateAccountBalance(accId, delta) {
+      const acc = db.accounts.find(a => a.id === accId);
+      if (acc) acc.balance += Number(delta);
+    }
+
+    function refreshDropdowns() {
+      const accHtml = db.accounts.map(a => `<option value="${a.id}">${a.name} (SAR ${a.balance.toFixed(2)})</option>`).join("");
+      ["ciAcc", "expAcc", "tktAcc", "crgAcc", "remAcc"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = accHtml;
+      });
+      const supHtml = db.suppliers.map(s => `<option value="${s}">${s}</option>`).join("");
+      document.getElementById("tktSup").innerHTML = supHtml;
+      document.getElementById("expSup").innerHTML = `<option value="General">-- প্রযোজ্য নয় --</option>` + supHtml;
+    }
+
+    function handleCashIn() {
+      const name = document.getElementById("ciName").value.trim();
+      const phone = document.getElementById("ciPhone").value.trim();
+      const sector = document.getElementById("ciSector").value;
+      const amount = Number(document.getElementById("ciAmount").value || 0);
+      const acc = document.getElementById("ciAcc").value;
+      const note = document.getElementById("ciNote").value.trim();
+      if (!name || !phone || amount <= 0) return notify("দয়া করে নাম, ফোন ও পরিমাণ দিন।");
+
+      const cust = getOrCreateCustomer(name, phone, sector, amount);
+      const vchNo = fmtId(`VCH-${compactDate()}`, db.vouchers.length + 1);
+      updateAccountBalance(acc, amount);
+
+      const vch = { vchNo, refNo: vchNo, custId: cust.id, name: cust.name, phone: cust.phone, sector, detail: note || `${sector} Cash In`, amount, date: today() };
+      db.vouchers.unshift(vch);
+      closePopup("modalCashIn");
+      renderAll();
+      openVoucherModal(vch);
+      notify(`জমা সেভ হয়েছে (${cust.id})`);
+    }
+
+    function handleExpense() {
+      const cat = document.getElementById("expCat").value;
+      const sup = document.getElementById("expSup").value;
+      const amount = Number(document.getElementById("expAmount").value || 0);
+      const acc = document.getElementById("expAcc").value;
+      const note = document.getElementById("expNote").value.trim();
+      if (amount <= 0) return notify("খরচের পরিমাণ দিন।");
+
+      updateAccountBalance(acc, -amount);
+      db.totalExpense += amount;
+      closePopup("modalExpense");
+      renderAll();
+      notify(`খরচ রেকর্ড হয়েছে: ${cat} (${sup}) — SAR ${amount.toFixed(2)}`);
+    }
+
+    function handleTicket() {
+      const name = document.getElementById("tktName").value.trim();
+      const phone = document.getElementById("tktPhone").value.trim();
+      const sup = document.getElementById("tktSup").value;
+      const pnr = document.getElementById("tktPnr").value.trim();
+      const fDate = document.getElementById("tktFlightDate").value;
+      const amount = Number(document.getElementById("tktAmount").value || 0);
+      const acc = document.getElementById("tktAcc").value;
+      if (!name || !phone || amount <= 0) return notify("যাত্রীর নাম, ফোন ও মূল্য দিন।");
+
+      const cust = getOrCreateCustomer(name, phone, "Ticket", amount);
+      const tktNo = fmtId(`TKT-${compactDate()}`, db.vouchers.length + 1);
+      const vchNo = fmtId(`VCH-${compactDate()}`, db.vouchers.length + 1);
+      updateAccountBalance(acc, amount);
+
+      const vch = { vchNo, refNo: tktNo, custId: cust.id, name: cust.name, phone: cust.phone, sector: "Ticket", detail: `${sup} • PNR: ${pnr} ${fDate ? "• " + fDate : ""}`, amount, date: today() };
+      db.vouchers.unshift(vch);
+      closePopup("modalTicket");
+      renderAll();
+      openVoucherModal(vch);
+      notify(`টিকিট ও ভাউচার তৈরি হয়েছে (${tktNo})`);
+    }
+
+    function handleCargo() {
+      const name = document.getElementById("crgName").value.trim();
+      const phone = document.getElementById("crgPhone").value.trim();
+      const bagSerial = document.getElementById("crgBagNo").value;
+      const weight = document.getElementById("crgWeight").value;
+      const desc = document.getElementById("crgDesc").value.trim();
+      const amount = Number(document.getElementById("crgAmount").value || 0);
+      const acc = document.getElementById("crgAcc").value;
+      if (!name || !phone || amount <= 0) return notify("প্রেরকের নাম, ফোন ও চার্জ দিন।");
+
+      const cust = getOrCreateCustomer(name, phone, "Cargo", amount);
+      const crgNo = fmtId(`CRG-${compactDate()}`, db.vouchers.length + 1);
+      const vchNo = fmtId(`VCH-${compactDate()}`, db.vouchers.length + 1);
+      db.bagCounter += 1;
+      updateAccountBalance(acc, amount);
+
+      const vch = { vchNo, refNo: crgNo, custId: cust.id, name: cust.name, phone: cust.phone, sector: "Cargo", detail: `বস্তা সিরিয়াল: ${bagSerial} • ${weight || 0} KG (${desc})`, amount, date: today(), bagSerial };
+      db.vouchers.unshift(vch);
+      closePopup("modalCargo");
+      renderAll();
+      openVoucherModal(vch);
+      notify(`কার্গো বুকিং সম্পন্ন (${bagSerial})`);
+    }
+
+    function calcRemit() {
+      const sar = Number(document.getElementById("remSar").value || 0);
+      const rate = Number(document.getElementById("remRate").value || 0);
+      document.getElementById("remBdt").value = `BDT ${(sar * rate).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function handleRemittance() {
+      const name = document.getElementById("remName").value.trim();
+      const phone = document.getElementById("remPhone").value.trim();
+      const sar = Number(document.getElementById("remSar").value || 0);
+      const rate = Number(document.getElementById("remRate").value || 0);
+      const fee = Number(document.getElementById("remFee").value || 0);
+      const acc = document.getElementById("remAcc").value;
+      if (!name || !phone || sar <= 0) return notify("প্রেরকের তথ্য ও SAR পরিমাণ দিন।");
+
+      const totalSar = sar + fee;
+      const bdt = (sar * rate).toFixed(2);
+      const cust = getOrCreateCustomer(name, phone, "Remittance", totalSar);
+      const remNo = fmtId(`REM-${compactDate()}`, db.vouchers.length + 1);
+      const vchNo = fmtId(`VCH-${compactDate()}`, db.vouchers.length + 1);
+      updateAccountBalance(acc, totalSar);
+
+      const vch = { vchNo, refNo: remNo, custId: cust.id, name: cust.name, phone: cust.phone, sector: "Remittance", detail: `SAR ${sar} @ ${rate} = BDT ${bdt} (Fee: SAR ${fee})`, amount: totalSar, date: today() };
+      db.vouchers.unshift(vch);
+      closePopup("modalRemittance");
+      renderAll();
+      openVoucherModal(vch);
+      notify(`রেমিট্যান্স ভাউচার তৈরি হয়েছে (${remNo})`);
+    }
+
+    function handleAddSupplier() {
+      const name = document.getElementById("supName").value.trim();
+      if (!name) return notify("সাপ্লায়ার নাম লিখুন।");
+      db.suppliers.push(name);
+      document.getElementById("supName").value = "";
+      closePopup("modalSupplier");
+      renderAll();
+      notify(`নতুন সাপ্লায়ার যোগ হয়েছে: ${name}`);
+    }
+
+    function handleAddAccount() {
+      const name = document.getElementById("accName").value.trim();
+      const bal = Number(document.getElementById("accInitBal").value || 0);
+      if (!name) return notify("অ্যাকাউন্ট নাম দিন।");
+      db.accounts.push({ id: `ACC-0${db.accounts.length + 1}`, name, balance: bal });
+      document.getElementById("accName").value = "";
+      closePopup("modalAccount");
+      renderAll();
+      notify(`নতুন অ্যাকাউন্ট যোগ হয়েছে: ${name}`);
+    }
+
+    function saveWaSettings() {
+      document.getElementById("waDevLabel").textContent = document.getElementById("waDevInput").value;
+      closePopup("modalWhatsApp");
+      notify("WhatsApp CRM ডিভাইস সেটিংস আপডেট হয়েছে।");
+    }
+
+    function openVoucherModal(vch) {
+      document.getElementById("printableArea").innerHTML = `
+        <div class="voucher-banner">
+          <div>
+            <strong style="font-size:1.15rem; color:#0f172a;">KADER TRAVEL & CARGO</strong><br/>
+            <span style="font-size:0.78rem; color:#64748b;">Al Batha, Riyadh, Kingdom of Saudi Arabia</span>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge b-ticket">${vch.sector}</span><br/>
+            <strong style="font-size:0.95rem;">${vch.vchNo}</strong><br/>
+            <span style="font-size:0.76rem; color:#64748b;">Ref: ${vch.refNo}</span>
+          </div>
+        </div>
+        <div class="voucher-meta-grid">
+          <div><strong>Customer ID:</strong> ${vch.custId}</div>
+          <div><strong>তারিখ:</strong> ${vch.date}</div>
+          <div><strong>নাম:</strong> ${vch.name}</div>
+          <div><strong>ফোন:</strong> ${vch.phone}</div>
+        </div>
+        <div style="padding:10px 4px; font-size:0.92rem;">
+          <strong>সার্ভিস ও সিরিয়াল বিবরণ:</strong><br/>
+          <span>${vch.detail}</span>
+        </div>
+        <div class="voucher-total-box">
+          <span>মোট পরিশোধিত (Total Paid)</span>
+          <span>SAR ${Number(vch.amount).toFixed(2)}</span>
+        </div>
+      `;
+
+      const waText = encodeURIComponent(
+        `আসসালামু আলাইকুম ${vch.name},
+` +
+        `আপনার ডিজিটাল রিসিট প্রস্তুত হয়েছে:
+` +
+        `• Voucher: ${vch.vchNo}
+` +
+        `• Customer ID: ${vch.custId}
+` +
+        `• সেক্টর: ${vch.sector}
+` +
+        `• বিবরণ: ${vch.detail}
+` +
+        `• মোট: SAR ${Number(vch.amount).toFixed(2)}
+` +
+        `ধন্যবাদ — Kader Travel & Cargo`
+      );
+      document.getElementById("btnSendWaReceipt").onclick = () => window.open(`https://wa.me/${vch.phone}?text=${waText}`, "_blank");
+      openPopup("modalVoucher");
+    }
+
+    function sectorBadge(sec) {
+      if (sec === "Ticket") return "b-ticket";
+      if (sec === "Cargo") return "b-cargo";
+      if (sec === "Remittance") return "b-remit";
+      return "b-others";
+    }
+
+    function renderCustomers() {
+      const q = document.getElementById("fltSearch").value.trim().toLowerCase();
+      const sec = document.getElementById("fltSector").value;
+      const dt = document.getElementById("fltDate").value;
+      const mon = document.getElementById("fltMonth").value;
+
+      const list = db.customers.filter(c => {
+        const mQ = !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.id.toLowerCase().includes(q);
+        const mS = sec === "ALL" || c.sectors.includes(sec);
+        const mD = !dt || c.visits.includes(dt);
+        const mM = !mon || c.visits.some(v => v.startsWith(mon));
+        return mQ && mS && mD && mM;
+      });
+
+      document.getElementById("tblCustomers").innerHTML = list.map(c => `
+        <tr>
+          <td><strong>${c.id}</strong></td>
+          <td>${c.name}</td>
+          <td>${c.phone}</td>
+          <td>${c.sectors.map(s => `<span class="badge ${sectorBadge(s)}">${s}</span>`).join(" ")}</td>
+          <td><strong>${c.visits.length} বার</strong><br/><small style="color:var(--muted)">সর্বশেষ: ${c.visits[c.visits.length - 1]}</small></td>
+          <td><strong>SAR ${c.total.toFixed(2)}</strong></td>
+          <td><button class="btn btn-wa" style="padding:6px 11px; font-size:0.78rem;" onclick="window.open('https://wa.me/${c.phone}','_blank')">WhatsApp</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      const totalBal = db.accounts.reduce((s, a) => s + a.balance, 0);
+      const totalIn = db.vouchers.reduce((s, v) => s + Number(v.amount), 0);
+
+      document.getElementById("kpiTotalBalance").textContent = `SAR ${totalBal.toFixed(2)}`;
+      document.getElementById("kpiTotalIn").textContent = `SAR ${totalIn.toFixed(2)}`;
+      document.getElementById("kpiTotalOut").textContent = `SAR ${db.totalExpense.toFixed(2)}`;
+      document.getElementById("kpiTotalCust").textContent = db.customers.length;
+
+      document.getElementById("accountGrid").innerHTML = db.accounts.map(a => `
+        <div class="kpi-card">
+          <div class="kpi-label">${a.name} (${a.id})</div>
+          <div class="kpi-value">SAR ${a.balance.toFixed(2)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("supplierBadges").innerHTML = db.suppliers.map(s => `<span class="badge b-ticket">${s}</span>`).join("");
+
+      document.getElementById("tblVouchers").innerHTML = db.vouchers.map((v, i) => `
+        <tr>
+          <td><strong>${v.vchNo}</strong></td>
+          <td>${v.custId}</td>
+          <td>${v.name}<br/><small style="color:var(--muted)">${v.phone}</small></td>
+          <td><span class="badge ${sectorBadge(v.sector)}">${v.sector}</span></td>
+          <td>${v.detail}</td>
+          <td><strong>SAR ${Number(v.amount).toFixed(2)}</strong></td>
+          <td>${v.date}</td>
+          <td><button class="btn btn-ghost" style="padding:6px 10px; font-size:0.78rem;" onclick="openVoucherModal(db.vouchers[${i}])">ভাউচার / WA</button></td>
+        </tr>
+      `).join("");
+
+      const tickets = db.vouchers.filter(v => v.sector === "Ticket");
+      document.getElementById("tblTickets").innerHTML = tickets.map(v => `
+        <tr>
+          <td><strong>${v.refNo}</strong><br/><small>${v.vchNo}</small></td>
+          <td>${v.custId}</td>
+          <td>${v.name} (${v.phone})</td>
+          <td>${v.detail}</td>
+          <td><strong>SAR ${Number(v.amount).toFixed(2)}</strong></td>
+          <td><button class="btn btn-wa" style="padding:6px 10px; font-size:0.78rem;" onclick="window.open('https://wa.me/${v.phone}','_blank')">WhatsApp</button></td>
+        </tr>
+      `).join("");
+
+      const cargos = db.vouchers.filter(v => v.sector === "Cargo");
+      document.getElementById("tblCargo").innerHTML = cargos.map(v => `
+        <tr>
+          <td><strong>${v.refNo}</strong></td>
+          <td><span class="badge b-cargo">${v.bagSerial || "BAG-001"}</span></td>
+          <td>${v.custId} • ${v.name}</td>
+          <td>${v.detail}</td>
+          <td><strong>SAR ${Number(v.amount).toFixed(2)}</strong></td>
+          <td><button class="btn btn-wa" style="padding:6px 10px; font-size:0.78rem;" onclick="window.open('https://wa.me/${v.phone}','_blank')">WhatsApp</button></td>
+        </tr>
+      `).join("");
+
+      const remits = db.vouchers.filter(v => v.sector === "Remittance");
+      document.getElementById("tblRemit").innerHTML = remits.map(v => `
+        <tr>
+          <td><strong>${v.refNo}</strong></td>
+          <td>${v.custId} • ${v.name}</td>
+          <td>${v.detail}</td>
+          <td><strong>SAR ${Number(v.amount).toFixed(2)}</strong></td>
+          <td><button class="btn btn-wa" style="padding:6px 10px; font-size:0.78rem;" onclick="window.open('https://wa.me/${v.phone}','_blank')">WhatsApp</button></td>
+        </tr>
+      `).join("");
+
+      renderCustomers();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

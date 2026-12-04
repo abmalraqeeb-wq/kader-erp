@@ -1,0 +1,34 @@
+{
+  "app": "Kader ERP",
+  "version": "4.0.0-modern-popup",
+  "ui_style": "Vibe-Coded Modern Navy & Gold Glassmorphic ERP",
+  "modal_first_workflow": true,
+  "header": {
+    "sticky": true,
+    "buttons": [
+      "cash_in",
+      "expense"
+    ],
+    "excluded_buttons": [
+      "a4_voucher"
+    ]
+  },
+  "auto_numbering": {
+    "customer": "CUST-{0001}",
+    "voucher": "VCH-{YYYYMMDD}-{0001}",
+    "ticket": "TKT-{YYYYMMDD}-{0001}",
+    "cargo_voucher": "CRG-{YYYYMMDD}-{0001}",
+    "cargo_baggage_serial": "BAG-{001}",
+    "remittance": "REM-{YYYYMMDD}-{0001}"
+  },
+  "sectors": [
+    "Ticket",
+    "Cargo",
+    "Remittance",
+    "Others"
+  ],
+  "deduplication_rule": {
+    "unique_key": "phone_normalized",
+    "prevent_duplicate_customer_id": true
+  }
+}
