@@ -1,1 +1,4 @@
-config.php
+config/db.php
+uploads/*
+!uploads/.htaccess
+.DS_Store
